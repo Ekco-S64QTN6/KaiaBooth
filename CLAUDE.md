@@ -15,7 +15,7 @@ runs in both places. Everything else is **standalone-only** and says so in its h
 
 | Shared (edit carefully, it runs in Kaiacord too) | Standalone-only (this repo's own) |
 |:--|:--|
-| `utils/audio/records.py`, `library.py`, `beatgrid.py`, `setlist.py`, `dj_dashboard.py`, … (see `sync.json`) | `kaiabooth.py` (entry point), `standalone/` (bootstrap, discord stand-in, `speaker.py`), `utils/core/kaia_art_intent.py` (mood), `utils/infrastructure/system/yaml_config.py`, `config/`, `conftest.py`, `sync.py`, docs |
+| `utils/audio/records.py`, `library.py`, `beatgrid.py`, `steadygrid.py`, `mixcheck.py`, `setlist.py`, `dj_dashboard.py`, … (see `sync.json`) | `kaiabooth.py` (entry point), `standalone/` (bootstrap, discord stand-in, `speaker.py`), `utils/core/kaia_art_intent.py` (mood), `utils/infrastructure/system/yaml_config.py`, `config/`, `conftest.py`, `sync.py`, docs |
 
 So, for a shared file:
 
@@ -29,6 +29,10 @@ So, for a shared file:
   §7 "Music Engine" from "`!music records` mixes the local library" on (stretching, the
   bar, blends, levels — each rule learned from a mix that sounded wrong), §9 (logging,
   telemetry that lies, check the payload), §11 (working practice).
+- **Before changing how records are mixed or how the booth draws, read
+  `docs/kaiacord/records-what-was-tried.md`** (every complaint since October, what measured as the cause, what
+  fixed it, and what was tried and does not work) and `docs/kaiacord/records-and-booth.md` (how it works now).
+  Both are read-only copies of Kaiacord's; add what you learn there, not here.
 - **Kaia's mood** is `utils/core/kaia_art_intent.py` here, a standalone stand-in for the
   two functions the music reads (`mood`, `feeling_word`). In Kaiacord the same path is her
   live mood engine and her art; don't add it to `sync.json`.

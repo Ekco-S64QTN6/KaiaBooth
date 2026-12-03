@@ -7,16 +7,17 @@ a set, live:
   within a few percent of tempo (half/double time counts), the same kind of music where
   possible, nothing she played recently — and, once the library is measured, through a
   graph of which records actually *lock* with which, walked as hour-long sets.
-- **The blends are real beatmatched mixes:** a counted bar, not a guessed one; the
-  incoming record stretched with rubberband (and shifted a semitone when the keys
-  clash); a two-bar bass handover; 16–256-beat blends; an echo-out on the bar
-  where nothing locks. Everything is levelled to a common loudness. The vocal-presence
+- **The blends are real beatmatched mixes:** a counted bar, not a guessed one, on a grid read off the
+  whole record where it has a fixed tempo; every blend measured on both records' attacks and put on the beat
+  before it plays; the incoming record stretched with rubberband (and shifted a semitone when the keys
+  clash); both records' mids up together through the blend, a two-bar bass handover and a 16-beat one for the
+  rest; 32–256-beat blends; an echo-out on the bar where nothing locks. Everything is levelled to a common loudness. The vocal-presence
   band changes hands with the mids, leaving only the upper-air band to lead or trail,
   so two records' vocals do not overlap. The mix looks for the outgoing record's outro
   or final breakdown as its exit point (falling back near the end when neither is
   suitable), and the booth meters/playheads follow the frame actually being heard.
-- **She rides the mixer** through the set — gain staging, trading mids, a bass kill in
-  long blends — harder with her energy. Her mood (you set it) steers the opener.
+- **She rides the mixer** through the set — gain staging, trading hats in long
+  blends, small moves into a phrase — harder with her energy. Her mood (you set it) steers the opener.
 - **The booth window** shows both decks and the mixer as she plays; NEXT, HANDS and the
   blend length are yours to press.
 
