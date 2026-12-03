@@ -36,6 +36,11 @@ System: `ffmpeg` built with librubberband, and an audio player (PipeWire's `pw-c
 `paplay`, `aplay` or `ffplay`). Optional: Essentia under the system Python, for
 onset-accurate beat ticks (`tools/maintenance/beat_ticks.py`).
 
+Optional: `torch` and `torchaudio` (CPU is fine) to separate each record's voice and
+melody, once (`tools/maintenance/record_stems.py --apply`, about an eighth of a record's
+length each): voices then change hands between lines instead of fading over each other,
+and the booth's VOCAL and MELODY buttons work.
+
 ## Your library
 
 KaiaBooth reads a `dj_catalog.json`: a list of records with their analysed BPM and key.
