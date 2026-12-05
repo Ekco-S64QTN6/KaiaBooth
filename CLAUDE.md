@@ -26,9 +26,9 @@ So, for a shared file:
 - **It must still work inside Kaiacord**, where `discord` is the real library and the bot,
   Ollama and the voice thread are running. Kaiacord's rules for this code apply here
   unchanged: read `docs/kaiacord/CLAUDE.md` (a read-only copy, refreshed by `sync.py pull`):
-  §7 "Music Engine" from "`!music records` mixes the local library" on (stretching, the
-  bar, blends, levels — each rule learned from a mix that sounded wrong), §9 (logging,
-  telemetry that lies, check the payload), §11 (working practice).
+  §7 "Records" and "The voice thread", with `docs/kaiacord/records-and-booth.md` for the
+  detail (stretching, the bar, blends, levels — each rule learned from a mix that sounded
+  wrong), §9 (logging, check the payload), §11 (working practice).
 - **Before changing how records are mixed or how the booth draws, read
   `docs/kaiacord/records-what-was-tried.md`** (every complaint since October, what measured as the cause, what
   fixed it, and what was tried and does not work) and `docs/kaiacord/records-and-booth.md` (how it works now).
