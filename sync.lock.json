@@ -32,7 +32,7 @@
  "tools/tests/unit/test_migrate_record_identity.py": "a94a56ee5b4ad7379af8db0409066d85048a796b45a006b366cd1d8b947c3654",
  "tools/tests/unit/test_mixcheck.py": "1d569963b08fc56df46239d9fd82fe1f4ab0f74d54adc78f8d86f0410b872541",
  "tools/tests/unit/test_musical_plan.py": "7329ae2fd612f6b41d88654b405ee18b5220a0ba10a11e004077327a3040ef93",
- "tools/tests/unit/test_process_lifecycle.py": "51fb824f94bf0ce107ad35377fe4441e902f24c3b0bf72e5d89ff2a3da3564f0",
+ "tools/tests/unit/test_process_lifecycle.py": "ed6a92f59a3ec6e398ddea5109afaad56200abb0c61cb251fb76294a23d1351c",
  "tools/tests/unit/test_record_cues.py": "cc19df86b5596d77e78a83dca4d2dddf837b49c723ef22b16130263e8b8ec989",
  "tools/tests/unit/test_record_stems_tool.py": "b82007ee6af6558c69d3d64e2a21a79f5249b97bc4b5f5b37b2fb73ee8615ae9",
  "tools/tests/unit/test_records.py": "0e02ef9b34854b5e956e237f5559715571174d5c1759a5f0ee07ac0cfb8c4154",
@@ -53,7 +53,7 @@
  "utils/audio/library.py": "cf0ffdc5f7ae959c2fa2ce801bc86bee39cd9d70495fc310645f1cc40638547a",
  "utils/audio/mixcheck.py": "038fb798f3d3d8e7b7556c54668c766a761eb437ca91a2e47744caf4de648f0a",
  "utils/audio/musical_plan.py": "f9eb27e842d260f135d2a279ddf83344878039d9bcf40063bcb7cdfbcb597b12",
- "utils/audio/process_lifecycle.py": "0b3b3cdd2c696d97ff2f9c7d082c44b11acc139fd2475a9da6138e6a0fb26631",
+ "utils/audio/process_lifecycle.py": "1032246a25ef4e220f32de168d24511d7ba451da1d3f59558aa32c0dbc3801a3",
  "utils/audio/record_cues.py": "a78cdaefeca12df2ca899d23b7a2a1aa52329dc041edafa8beb33187a25d7931",
  "utils/audio/records.py": "2ae22cc6503c4ea19b0977c7056ebe1bb802fdbe6784e5a6788d319484c52901",
  "utils/audio/records_intent.py": "2f2cfdead191a5912fd52c8183c90e4814ed1d385ade5796ef2acdd5a0e8faf1",
@@ -79,5 +79,5 @@
  "utils/infrastructure/system/kaia_avatar.py": "bb015a71d39bdf453b0fdde414004743ba7bd1e7f15c7215f87c169f00a91e1e",
  "utils/radio/__init__.py": "3f6eca5e05282d0263135e1f13119377b5d5953ab31d5f10ff8ac0807119ba32",
  "utils/radio/fetch.py": "b492252da9dcd42afad57020a1ded98ce4ac2ddcd412b066ad98bf0805500988",
- "utils/radio/kiwi.py": "a7f6979dc4260e9075488a837e2502442daa9d5d110caf6b58720c7d2c1e2e00"
+ "utils/radio/kiwi.py": "3a01c1a3de968b0538eb70729eba20a2628764dfd2aa34b2a97ce9d253e5c6f0"
 }
