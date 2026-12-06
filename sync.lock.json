@@ -21,7 +21,7 @@
  "tools/maintenance/record_stems.py": "11211a32c34444ec8195c4f2dd83c25807874dddea69a5a096ba7833f1ccf548",
  "tools/maintenance/records_graph.py": "373b31f823b27fe94f7c622c7aa72438b1d85e2d57e531c31e2222da434df5ed",
  "tools/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
- "tools/tests/conftest.py": "189bfc76cd37113d968cfaaa1e6d24a10d0ea9e2924b924965771d3a383484cd",
+ "tools/tests/conftest.py": "acc519713adf0efd31272d7bd33c8a34b8ede9bc77ed65b8dad632f6bf51bd21",
  "tools/tests/unit/__init__.py": "9a4a1d0d63dbdc242b4536d00334837ec3c459a6ee5f81ca31688ef48312559c",
  "tools/tests/unit/test_audio_cache_identity.py": "7c11dd0d72d2ca7229f633aaf8d9da066f6406b76149d3cb429284207a776b41",
  "tools/tests/unit/test_audio_identity.py": "db60649a08769b86d986b206677005e550575398173fc48c6f01f050147c6d66",
