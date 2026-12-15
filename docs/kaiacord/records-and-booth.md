@@ -243,13 +243,28 @@ it; the bot starts one when a set has blends not yet planned).
 - **Heard** (`audition`): the best three are rendered through `Deck` and
   `CrossfadeSource`, replaying the plan exactly as the set will, with her hands,
   key sync and stems; a dip of more than 3 dB below the quieter record, a rise of
-  more than 2 dB over the louder, or the low end up 3 dB (two basslines) costs.
+  more than 2 dB over the louder, the low end up 3 dB (two basslines), or the
+  incoming alone after the blend more than 6 dB under the outgoing alone before it
+  (the room left on a quiet intro) costs (`measure`, `heard_penalty`). The rehearsal
+  waits while the mixer plans, as a record playing would, and gives the incoming's
+  decoder `REHEARSAL_FILL_S`; a place it still could not replay is noted "not heard",
+  comes after any place that was heard, and is not `good`.
 - **Kept** in `memory/records/set_scripts.json` per pair and blend length
   (version 2; a version 1 file's plans are read in under the length they were
   planned at), with both records' audio identity, the key shifts key sync will
   play them at and whether they were separated. A pair whose records change, are separated later,
   or move key in a rebuilt set is planned again; a pair nothing locks is noted so
   it is not tried again, and is searched live.
+- **Walked only through good blends** (`set_script.walk_sets`, `setlist.make_sets(step_ok=…,
+  keep=…)`). Before the walk takes a step it asks `step_judge` whether the blend planned
+  there is `good` (`MIN_POINTS`, and no melodies clashing): the stored, heard plan where
+  there is one, else one judged without rendering. Once every set's blends are heard, a
+  set holding a step that is not good is walked again around it and the others are kept,
+  up to `ROUNDS` times; from the second walk on, a step not yet heard is heard before it is
+  taken (`StepJudge(hear=True)`) and its plan stored for the build. A pair heard to be no
+  good stays in `set_scripts.json` and is refused at any key shift, so no walk takes it
+  again. An artist comes back only after `ARTIST_GAP` others, and at most
+  `ARTIST_MAX` times a set.
 - **Replayed** (`set_script.lookup`, `CrossfadeSource.scripted`): at the end of a
   record, when the pair coming up has a stored plan for these files at the mixer's
   blend length, with no cue set at the booth and the pitch fader at zero. Its times
@@ -557,6 +572,12 @@ a mix that sounded wrong:
   the handoff, the outgoing's gone after it); only the air above rides early and leaves late. As one band,
   "highs first" brought the new singer in over the old one, and the old one's stayed up after the swap
   (You're So High into For Me (VIP), 13 Nov). The booth's HIGH knob turns both halves.
+  **A band at zero is gone** (`Deck.split`, `_bands`): a Linkwitz-Riley 4th-order crossover at 180 Hz,
+  2.5 kHz and 6 kHz, each band given the phase of the crossovers it does not pass through, so the four add
+  back to the record at an even level (an allpass). Every frame a deck plays goes through it, alone or in a
+  blend, so the sound does not change where a blend begins; a deck starts it settled on its first sample. The
+  split it replaced (2nd-order, mids by subtraction) left a killed low band only 6 dB down at 60 Hz: every
+  ride and every swap played both kicks and both basslines (15 Dec).
   **After the swap the outgoing leaves** (`tail`): gone within `TAIL_BEATS` (32) or a quarter of the
   blend, never later than its second half, and `Plan.done` is then — the deck is free and the room
   checks need only that much of the outgoing. A 256-beat blend used to keep it 64 s past the swap.
@@ -566,7 +587,8 @@ a mix that sounded wrong:
   alone, and a cue set at the booth is honoured whoever lined the record up. It starts on an 8-bar phrase at the end of a record (4
   for a skip), counted from bar one (`Grid.bar0`), and is fitted before the outgoing's last strong
   beat (`last_strong_beat`), not the end of the file: blending into a fade swaps the bass to nothing.
-  Two full records sum through a soft limiter.
+  Each deck has its own look-ahead limiter in its decoder (`DECK_LIMITER`, at `DECK_CEILING_DB`, its delay
+  taken back out so no beat moves); the two sum through a soft clipper on the master.
 - **A voice and a melody are on or off** (`stems`, 2 Dec). Bands cannot tell a singer from a synth: with the
   incoming's mids held at `MID_HOLD`, its singer was there at −26 to −36 dB for the whole ride, rising, and at
   the swap two melodies met. `tools/maintenance/record_stems.py` separates each record once (Hybrid Demucs, CPU,
@@ -727,8 +749,11 @@ a mix that sounded wrong:
   grids and the booth need no piecewise maths. A glide step never happens while a blend is planned or
   being planned, or a deck is played by hand.
 - **Levels are LUFS** (`gain_db`: EBU R128 integrated, to `TARGET_LUFS`). A record is raised only as
-  far as its true peak allows (+2 dB into the limiter) and lowered as far as needed — many masters peak
-  over 0 dBTP, and capping cuts by peak made the spread worse than mean volume did.
+  far as its true peak allows under `DECK_CEILING_DB`, plus `BOOST_HEADROOM_DB` into its deck's limiter, and
+  lowered as far as needed — many masters peak over 0 dBTP, and capping cuts by peak made the spread worse
+  than mean volume did. The target sits under most of this library's masters (median −10.4 LUFS, true peak
+  +1.4 dBTP): at −11 nearly every record peaked into the master's clipper alone and one in seven could not be
+  raised to it, so the record after a blend could come in several dB quieter.
 - **Kaia rides the mixer** (`kaia_hands`, `music.records_kaia_hands`, the booth's HANDS): multipliers on
   the automix, locked to bars and scaled by her energy — both records -1.5 dB in a ride (gain staging),
   the hats traded gently every 8 bars in a long ride (never the mids: they carry the vocals), the old

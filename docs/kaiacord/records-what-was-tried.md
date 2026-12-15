@@ -45,6 +45,7 @@ Wayland).
 | 2 Dec | Modest Mouse into EDM | 233 of 347 genres were "Electronic", and sets asked only whether grids lock | `library.kinds`/`clash`, genres looked up, sets held to their first record's kind |
 | 2 Dec | "terrible, waited till the very end"; "abruptly switches the bass from one song to the other" | the five below, together | rebuilt: attacks, evidence, fixed grids, tempo, blend shape |
 | 2 Dec | two singers: "you can barely hear the vocals in the background of the coming in track", worst "right on the bass swap", "not even a vocal only issue" | the new singer held at −26 to −36 dB for the whole ride, rising; both melodies up across the swap whatever their notes | stems: a voice or a melody on or off, changed between lines (`stems.arrange`); VOCAL and MELODY in the booth |
+| 15 Dec | "still pretty subpar", on blends replayed as planned and locked (13–16 of 16 bars) | the bands could not kill: the split (2nd-order, mids by subtraction) left a low band at zero 6 dB down at 60 Hz, so through the ride the incoming's bass sat 6 dB under itself and for bars after the swap the outgoing's 6–10 dB under; pre-limit peaks at +4.7 dBFS (at −11 LUFS 93% of records peak into the clipper alone); the record after a blend 2.6 dB quieter, its boost capped by its peaks | Linkwitz-Riley crossover (low at zero: −38 dB at 60 Hz, −25 at 90), every frame through it; a limiter in each deck and `TARGET_LUFS` −14; Rubber Band R3; sets walked only through blends judged good (*Choosing records*) |
 
 ### The five things wrong on 2 December
 
@@ -115,6 +116,13 @@ Rubberband places onsets within ±2 ms at small ratios, but 8–27 ms out at ±5
 small stretch is a better lock than a large one, so a pair within 2% is worth more than one at 5% whatever the
 graph says about keys. `atempo` is 20 ms early; its fallback is compensated. Key shifts keep formants
 (`formant=preserved:pitchq=quality`, channels together) and move no onset.
+
+Since 15 Dec the stretch runs on Rubber Band's R3 engine (`beatgrid.RUBBERBAND_FINER`): ffmpeg's filter has no
+engine option but ORs its integer options into Rubber Band's flags, so the engine bit goes in as the value of
+`transients`. On real records against the source timeline its onsets land 1–3 ms from the record's at 0.98, 1.02
+and 1.05 and a semitone up, the same as R2; it is the cleaner of the two on voices and held notes, which a key
+shift on every other step of a set had made audible. It costs three to four times the CPU: a deck with its stems,
+a stretch and a key shift decodes at 3× real time (R2: 5×), stretch alone 15× (40×).
 
 ### How to measure a blend
 
@@ -208,6 +216,65 @@ a 20 ms ticker thread, never `faulthandler.dump_traceback_later` from a ticker (
   48 bars, the melodies clashing (agreement 0.51). The stored plan for the pair: El Niño's end, 64 beats,
   *Children* cued at bar 8, both beats in all 16 bars, the melodies agreeing. Every pair is now planned at each
   of the booth's lengths, and a skip blends at most 64 beats and tries the stored plan's cue first.
+- **A swap for a pick that locks nowhere takes the first record over the floor** (15 Dec; Ekco, three blends in a
+  row in a rock set: "terrible", "bad also", "this mix is terrible"). The bot running predated the change above,
+  so every blend of the set was searched live. Twice the set's own next record (*Symphony Of Destruction*,
+  *Orange Crush*) locked nowhere in the search's seconds though a judged plan was stored for it (13/16, 11/16
+  bars), and `_alternatives` took the first other record that passed: Dashboard → *Queenstown* 9/16 bars (9 of
+  15 with both kicks, `needed(15)` = 9 at `AGREE` 0.6), *Queenstown* → *Never There* 9/16 the same, *Never
+  There* → *Can You Feel My Heart* 11/16. Live drummers give fewer clear bars (10 and 12 of 15–16), so rock pairs
+  sit at the floor. `music.records_lock_agree` is 0.7 since, which refuses all three (11 of 15, 12 of 16); a
+  pair under it swaps again or echoes out. Not yet heard: how many more echo-outs that makes in a rock set.
+- **A lock is not a good blend either** (15 Dec). The sets were walked through measured locks and their blends
+  planned afterwards, and nothing took the plans' judgment back to the walk: 54 of 203 steps were under 2.5
+  points (the worst −2.15, *Peace Sells* into *We Didn't Start The Fire* with 130 s of the outgoing unheard) and
+  56 had the melodies clashing. The walk now asks before it takes a step (`make_sets(step_ok=…)`,
+  `set_script.step_judge`): the blend planned for it, heard where one is stored and judged without rendering
+  where not (under a second), must be `good` — `MIN_POINTS` and no clash, with a clash costing 1.5 in `judge` so
+  a place without one wins. The first walk asked about 580 steps and refused 368 and still made 16 hour sets,
+  in 8½ minutes. The sets' blends are then planned and heard at every length, and a step its hearing refuses is
+  walked around (`walk_sets`, up to `ROUNDS`); the refusal stays in `set_scripts.json` so no later walk takes
+  it. Judging without rendering misses what only the rendering hears (a dip, the low end piling up): about 4%
+  of steps judged good were not once heard, one at −0.38 with the low end up 10 dB. Walking every set again
+  each round never got to none (26, 11, 4, then 5 weak steps): each set's records count against the next, so
+  one refused step moved some 40 steps in the sets after it, and 4% of those failed in turn. Only a set holding
+  a weak step is walked again now (`make_sets(keep=…)`); the sets already heard good are kept as they are,
+  and the next run came to none in four rounds (4, 1, 1, 0; 22, then 7, 2 and 2 new steps). At 64 beats the
+  16 sets' 206 steps are all good (lowest +2.52, median 3.55). The walk judges at the bot's blend length only:
+  at 32 beats 24 of the same steps are not good, at 256 beats 20.
+  An artist comes back only after `ARTIST_GAP` others and at most `ARTIST_MAX` times a set (Röyksopp was in
+  one five times), and "– 4K Restoration", "– Live", "– Official Video" are versions to `same_song` (both
+  *Remind Me*s were in one set).
+- **A blend can hold level and still leave the room empty** (15 Dec). Rendered, 32 of those steps peaked at
+  +1.8 dBFS at most and kept the incoming's bass 28 dB down in the ride (median), but *Maboroshi* into *E Samba
+  (Junior Jack Club Mix)* was 24 dB quieter after the blend than before it: the record's first minute is
+  percussion at −35 dBFS against −12 for its body, the plan cued it at its start, and the outgoing left before it
+  built. The hearing measured a dip against the quieter record, which was that intro, so it heard nothing; it
+  scored 4.09. The hearing measures the fall now (`set_script.measure`, `FALL_DB` 6, a point per further 6 dB):
+  re-planned, the pair's best falls 23.6 dB and scores 0.95, so no walk takes it. Four of the 32 fell more than
+  6 dB (6.2, 7.4, 8.4, 24.3); the median change was 2.1 dB.
+- **A refusal is the pair's, not its key shift's; a step is heard before it is taken** (15 Dec). With the fall
+  heard, six rounds left 29, 15, 7, 6, 5, then 6 weak steps, and *Maboroshi* into *E Samba* was among the last
+  though it had been refused: a stored plan counted only at the key shifts it was heard at, so a semitone more
+  from the records before it made the pair unheard, judged good without rendering, and no good again. A
+  semitone does not lift a fall or a dip; the judge refuses a pair heard no good at any shift now. The rest
+  were new steps: from the second round on, 11–23% of the steps a re-walk took judged good and were not once
+  heard. From the second walk on the judge renders a step before the walk takes it (`StepJudge(hear=True)`,
+  6–27 s each, on the few sets walked again) and stores the plan for the build. The next run came to none in
+  two rounds: 2 weak, then 0, with 66 steps heard in the walk.
+- **A plan the rehearsal could not replay counted as heard and good** (15 Dec). Eight of the 211 steps in the
+  sets had no hearing stored. The rehearsal rendered faster than real time and paused only 1.5 s before the
+  blend, so by the time the mixer had started the incoming's decoder its wait for it was a second; R3 with a
+  key shift fills slower than that, the mixer asked again under `MIN_LEAD_S` and searched live, and `audition`
+  rightly measured nothing. `plan_pair` then took that place unheard, nothing off its points, over places it
+  had heard. Re-heard, one dipped 9.1 dB (*Dangerous* into *Just For Me*, 3.23 → 1.21). The rehearsal now waits
+  while the mixer plans and gives the decoder `REHEARSAL_FILL_S`; a place it still cannot replay is "not heard",
+  ranks after every place heard, and is not `good`. Live, the record plays on in real time while the mixer
+  waits (`SCRIPT_FILL_S`), so this was the rehearsal's, not the set's. With the 19 unheard plans planned again,
+  the sets came to none in two rounds (2, then 0; 42 steps heard in the walk): 213 steps at 64 beats, every one
+  heard and good (lowest +2.50, median 3.46, the fall at most 10.5 dB). Rendered, the rock set's 19 blends
+  peaked at +1.0 dBFS and changed level by 3.1 dB at most. At 32 and 256 beats 21 and 17 of those steps are not
+  good: the walk judges at the bot's blend length only.
 - **A set's own choice of partner comes from measured locks.** 163 of 347 records had no measured partner in
   October because the check refused good pairs; a gap in the graph is more often the check than the records.
 
@@ -238,7 +305,9 @@ a 20 ms ticker thread, never `faulthandler.dump_traceback_later` from a ticker (
 - The set walk and the live pick do not read the stems: a pair is still chosen without knowing who sings where.
   The stored plans do read them, to choose *where* in a chosen pair the blend goes.
 - The stored plans' judgment (`set_script.judge`, `audition`) is measured. The first set replayed as planned
-  (15 Dec: three blends at 64 and 32 beats, 13 to 16 of 16 bars locked) was "still pretty subpar" to Ekco.
+  (15 Dec: three blends at 64 and 32 beats, 13 to 16 of 16 bars locked) was "still pretty subpar" to Ekco; the
+  cause measured was the mixer's bands and levels (table above), not the plans. Not yet heard: a set on the new
+  crossover, limiters and judged walk.
   Not yet heard: the 256-beat plans, and a skip cued where its plan brings the record in.
 - Echo-outs are the fallback for a pair that locks nowhere; they are never a substitute for a better pair.
 - Beat This! (above) for records without a fixed tempo.
