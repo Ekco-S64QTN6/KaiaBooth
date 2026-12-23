@@ -51,7 +51,7 @@
  "utils/audio/dj_dashboard.py": "21f704288794f6e40f16a1c5a32bb79dc1984ca870a14f8bf6e0e7f00fdc014f",
  "utils/audio/dj_skills.py": "5f8ea0a121b91e894f369e6b0b470ba38badd42b31eb32528fc9eec78cd67e0d",
  "utils/audio/dj_voice.py": "c2d3e30e8e2bf67f3725efadc0c80d2567ffe059c128e91d2a6e810a0fe387a0",
- "utils/audio/library.py": "54736b44bf59a3666f63a218dcdd05bf23c417dd90b6a0897c2df90fbf21e3ce",
+ "utils/audio/library.py": "367f9b53ae76037074faf529cd4edf396187f8689bafcef2269140aa31caf7d9",
  "utils/audio/mixcheck.py": "038fb798f3d3d8e7b7556c54668c766a761eb437ca91a2e47744caf4de648f0a",
  "utils/audio/musical_plan.py": "f9eb27e842d260f135d2a279ddf83344878039d9bcf40063bcb7cdfbcb597b12",
  "utils/audio/process_lifecycle.py": "1032246a25ef4e220f32de168d24511d7ba451da1d3f59558aa32c0dbc3801a3",
