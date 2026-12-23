@@ -414,7 +414,6 @@ def hotcue_source():
     first.grid = STEADY
     src = CrossfadeSource(first, lambda _deck: None, stream_factory=factory,
                           grid_at=lambda *_args: STEADY)
-    src._fine = lambda _deck, _plan: None
     wait_for(first, 50)
     yield src
     src.cleanup()
@@ -857,6 +856,7 @@ def test_the_next_record_is_one_with_a_steady_opening_where_one_fits(monkeypatch
     crate = [rec("now", 120, "8A"), rec("loose", 120, "8A"), rec("steady", 120, "8A")]
     session = R.RecordsSession.__new__(R.RecordsSession)
     session.crate, session.played, session._rng, session.requests = crate, [crate[0].path], random.Random(1), []
+    session.source = None
     session._listener_intent_lock = threading.Lock()
     session._listener_intent = None
     session._listener_pick_generation = 0
@@ -976,7 +976,6 @@ def headphone_source():
     first.grid = STEADY
     src = CrossfadeSource(first, lambda _deck: None, stream_factory=tone(-1000, 20.0),
                           grid_at=lambda *_args: STEADY)
-    src._fine = lambda _deck, _plan: None
     wait_for(first, 50)
     yield src
     src.cleanup()
@@ -1113,6 +1112,12 @@ def _scripted_source(scripted, mix_beats=16, stored=None):
     return src
 
 
+def _written(src) -> dict:
+    """The plan's own line in the history: written after the plan is published."""
+    assert wait_until(lambda: src.history)
+    return src.history[-1]
+
+
 def test_a_blend_planned_ahead_of_time_is_replayed_not_searched_for(monkeypatch):
     """A set's blend judged and heard offline (`set_script`) is played as it
     was planned: nothing is searched for, and the journal says it was replayed."""
@@ -1129,7 +1134,7 @@ def test_a_blend_planned_ahead_of_time_is_replayed_not_searched_for(monkeypatch)
         assert src.current.script_start == pytest.approx(10.0)       # known as soon as the next record is
         plan = _plan(src, "end")
         assert searched == [] and plan is made[-1] and plan.drop == pytest.approx(10.5)
-        assert src.history[-1]["scripted"] is True
+        assert _written(src)["scripted"] is True
     finally:
         src.cleanup()
 
@@ -1142,14 +1147,14 @@ def test_without_a_stored_blend_or_on_a_skip_the_blend_is_searched_for(monkeypat
     src = _scripted_source(lambda deck, n: None)
     try:
         _plan(src, "end")
-        assert searched and src.history[-1]["scripted"] is False
+        assert _written(src)["scripted"] is False and searched
     finally:
         src.cleanup()
     searched.clear()
     src = _scripted_source(lambda deck, n: R.Plan("blend", 10.0, 10.5, 4.0, 0.5, 1.0, n, 0.0, mode="end"))
     try:
         _plan(src, "skip")
-        assert searched and src.history[-1]["scripted"] is False
+        assert _written(src)["scripted"] is False and searched
     finally:
         src.cleanup()
 
