@@ -25,7 +25,7 @@
  "tools/tests/unit/__init__.py": "9a4a1d0d63dbdc242b4536d00334837ec3c459a6ee5f81ca31688ef48312559c",
  "tools/tests/unit/test_audio_cache_identity.py": "7c11dd0d72d2ca7229f633aaf8d9da066f6406b76149d3cb429284207a776b41",
  "tools/tests/unit/test_audio_identity.py": "db60649a08769b86d986b206677005e550575398173fc48c6f01f050147c6d66",
- "tools/tests/unit/test_dj_dashboard.py": "9f39a4b9b9ad06bb0aa15ac385c7a67afd8fdd2901be0a72e666a43deb3da6af",
+ "tools/tests/unit/test_dj_dashboard.py": "c1f03f32e34c2e7b6d55bdce2140f7bc6cfca69d33df7788cacec8de5a373055",
  "tools/tests/unit/test_dj_fx.py": "2f21cb013ba3bf1e1a56926ff621ebf52aeb6d45a5f4204c50dada6541ccdcf4",
  "tools/tests/unit/test_dj_skills.py": "d9347c82c0c6d42edec31f111225ecfdc46548d44a5f649cc7d97249bf11c386",
  "tools/tests/unit/test_dj_voice.py": "537e8b770baef79bd2388538c929fdd82b202df8e2bfaf95a87e03a7e77a0695",
