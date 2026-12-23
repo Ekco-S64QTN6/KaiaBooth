@@ -74,6 +74,7 @@
  "exclude": [],
  "reference": {
   "CLAUDE.md": "docs/kaiacord/CLAUDE.md",
+  "docs/03-architecture/avatar.md": "docs/kaiacord/avatar.md",
   "docs/03-architecture/records-and-booth.md": "docs/kaiacord/records-and-booth.md",
   "docs/03-architecture/records-what-was-tried.md": "docs/kaiacord/records-what-was-tried.md"
  }
