@@ -63,6 +63,7 @@
   "utils/audio/records_intent.py",
   "utils/audio/record_cues.py",
   "tools/maintenance/migrate_record_identity.py",
+  "tools/maintenance/relocate_records.py",
   "tools/tests/unit/test_audio_identity.py",
   "tools/tests/unit/test_audio_cache_identity.py",
   "tools/tests/unit/test_dj_skills.py",
@@ -71,7 +72,8 @@
   "tools/tests/unit/test_record_cues.py",
   "tools/tests/unit/test_dj_fx.py",
   "tools/tests/unit/test_records_session_listener_intent.py",
-  "tools/tests/unit/test_migrate_record_identity.py"
+  "tools/tests/unit/test_migrate_record_identity.py",
+  "tools/tests/unit/test_relocate_records.py"
  ],
  "exclude": [],
  "reference": {

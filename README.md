@@ -54,7 +54,7 @@ KaiaBooth reads a `dj_catalog.json`: a list of records with their analysed BPM a
 
 ```yaml
 music:
-  library_catalog: "~/Music/music/dj_catalog.json"
+  library_catalog: "~/Music/dj_catalog.json"
 ```
 
 (Ekco's catalog is written by `arch-config/scripts/enhance_metadata.py`, which analyses
