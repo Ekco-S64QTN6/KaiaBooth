@@ -74,6 +74,7 @@ async def cmd_play(a) -> int:
             f"for the mood she's in ({feeling_word(mood())})"
         first = first or library.opener(crate, mood(), datetime.now().hour)
     channel = SpeakerChannel(out=Path(a.out) if a.out else None)
+    records.MEASURE_UNDER_MUSIC = True       # this ends with its set: there is no quiet to wait for
     session = await records.start_records(
         channel, crate, first, requested_by="you",
         mix_beats=int(a.beats or config.get("music.records_mix_beats", 64)),
